@@ -4,7 +4,7 @@
   "rotas": {
     "/": {
       "titulo": "LÍDERNEGRA | Mentoria e liderança para mulheres negras",
-      "descricao": "Programa de mentoria sem fins lucrativos, criado em 2021, para mulheres negras (pretas e pardas) ocuparem posições de liderança."
+      "descricao": "Mentoria gratuita e sem fins lucrativos que já certificou 216 mulheres negras (pretas e pardas) em seis edições, rumo a posições de liderança."
     },
     "/historia": {
       "titulo": "Nossa história | LÍDERNEGRA",

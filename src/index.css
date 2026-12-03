@@ -6,8 +6,8 @@
   --color-wine-800: #5f2230;
 
   --color-gold-400: #e0bd6a;
-  --color-gold-500: #c9a227;
-  --color-gold-600: #86650f;
+  --color-gold-500: #ca9c57; /* dourado do material oficial (Book T6) */
+  --color-gold-600: #7d5a2c; /* dourado escurecido para texto pequeno sobre creme (AA) */
 
   --color-cream-50: #fbf7f0;
   --color-cream-100: #f7f1e6;
@@ -19,8 +19,8 @@
   --tracking-kicker: 0.2em;
   --tracking-rotulo: 0.08em;
 
-  --font-display: "Playfair Display", "Iowan Old Style", Georgia, serif;
-  --font-sans: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Libre Baskerville", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Poppins", "Helvetica Neue", Arial, sans-serif;
 }
 
 :root {

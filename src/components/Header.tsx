@@ -1,18 +1,26 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Botao } from "./Botao";
 import logo from "../assets/logo-lidernegra-vinho.png";
 
+/** Âncoras das seções da Home. Funcionam de qualquer página: levam à Home e rolam até a seção. */
 const navItems = [
-  { to: "/", label: "Início" },
-  { to: "/historia", label: "Nossa história" },
-  { to: "/programa", label: "O programa" },
-  { to: "/faq", label: "FAQ" },
+  { id: "impacto", label: "Impacto" },
+  { id: "como-funciona", label: "Como funciona" },
+  { id: "apoiadores", label: "Apoiadores" },
+  { id: "contato", label: "Contato" },
 ];
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { pathname, hash } = useLocation();
+
+  /** Na Home, clicar de novo na âncora já ativa não muda a URL; rola manualmente nesse caso. */
+  const irPara = (id: string) => {
+    setOpen(false);
+    if (pathname === "/" && hash === `#${id}`) document.getElementById(id)?.scrollIntoView();
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -34,21 +42,18 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Navegação principal">
-          {navItems.filter((item) => item.to !== "/").map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                `whitespace-nowrap font-sans text-sm font-medium transition-colors ${
-                  isActive ? "text-wine-900" : "text-ink-700 hover:text-wine-800"
-                }`
-              }
+          {navItems.map((item) => (
+            <Link
+              key={item.id}
+              to={`/#${item.id}`}
+              onClick={() => irPara(item.id)}
+              className="whitespace-nowrap font-sans text-sm font-medium text-ink-700 transition-colors hover:text-wine-800"
             >
               {item.label}
-            </NavLink>
+            </Link>
           ))}
-          <Botao to="/participar" tamanho="compacto">
-            Como participar
+          <Botao to="/area-da-mentorada" tamanho="compacto">
+            Área da Mentorada
           </Botao>
         </nav>
 
@@ -78,23 +83,19 @@ export function Header() {
       >
         <ul className="flex flex-col gap-1">
           {navItems.map((item) => (
-            <li key={item.to}>
-              <NavLink
-                to={item.to}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `block rounded-lg px-3 py-3 font-sans text-base font-medium ${
-                    isActive ? "bg-wine-900/5 text-wine-900" : "text-ink-700"
-                  }`
-                }
+            <li key={item.id}>
+              <Link
+                to={`/#${item.id}`}
+                onClick={() => irPara(item.id)}
+                className="block rounded-lg px-3 py-3 font-sans text-base font-medium text-ink-700"
               >
                 {item.label}
-              </NavLink>
+              </Link>
             </li>
           ))}
           <li className="pt-2">
-            <Botao to="/participar" bloco onClick={() => setOpen(false)}>
-              Como participar
+            <Botao to="/area-da-mentorada" bloco onClick={() => setOpen(false)}>
+              Área da Mentorada
             </Botao>
           </li>
         </ul>

@@ -1,7 +1,8 @@
 import { GoldArcMotif } from "../components/GoldArcMotif";
-import { Botao } from "../components/Botao";
+import { BotaoCandidata } from "../components/BotaoCandidata";
 import { TextLink } from "../components/TextLink";
 import { fotoJornada } from "../data/historiaLiderNegra";
+import { chamadaCandidata } from "../data/inscricoes";
 
 export function Hero() {
   return (
@@ -25,24 +26,23 @@ export function Hero() {
           </h1>
 
           <p className="mt-8 max-w-xl font-sans text-base leading-relaxed text-cream-100/90 md:text-lg">
-            Programa sem fins lucrativos, criado em 2021 por Vânia Neves, para mulheres negras (pretas e pardas). Em
-            2026, mais de 750 se inscreveram na 6ª edição.
+            Iniciativa gratuita e sem fins lucrativos, criada em 2021 por Vânia Neves. Já certificou 216 mulheres
+            negras (pretas e pardas) em seis edições, com mentoria de executivas e capacitação em liderança,
+            tecnologia e inovação.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-2">
-            <Botao to="/participar" tom="sobreEscuro">
-              Como participar
-            </Botao>
-            <TextLink to="/historia" tone="onDark">
-              Nossa história
+            <BotaoCandidata tom="sobreEscuro" />
+            <TextLink to="/#apoiadores" tone="onDark">
+              Quero apoiar o programa
             </TextLink>
           </div>
 
           <p className="mt-6 flex max-w-xl gap-3 font-sans text-sm leading-relaxed text-cream-100/90 md:text-base">
             <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-gold-400" aria-hidden="true" />
             <span>
-              Inscrições fechadas no momento. Para participar, é preciso se autodeclarar preta ou parda, ter nível
-              superior e no mínimo 4 anos de experiência corporativa.
+              {chamadaCandidata.aviso} Para participar, é preciso se autodeclarar preta ou parda, ter nível superior e
+              no mínimo 4 anos de experiência corporativa.
             </span>
           </p>
         </div>

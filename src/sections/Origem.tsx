@@ -1,11 +1,12 @@
 import vania from "../assets/vania-neves.jpg";
 import { TextLink } from "../components/TextLink";
-import { origemResumo, perguntaOrigem } from "../data/historiaLiderNegra";
+import { origemResumo, perguntaOrigem, proposito } from "../data/historiaLiderNegra";
+import { Kicker } from "../components/Kicker";
 import { Titulo } from "../components/Titulo";
 
 export function Origem() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-16 md:py-24 md:px-10">
+    <section id="sobre" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-16 md:py-24 md:px-10">
       <div className="grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_20rem] lg:grid-cols-[minmax(0,1fr)_24rem]">
         <div>
           <Titulo>
@@ -18,6 +19,11 @@ export function Origem() {
               {perguntaOrigem}
             </p>
             <p>Esse incômodo virou propósito e, em 2021, virou programa.</p>
+          </div>
+
+          <div className="mt-10 max-w-2xl border-t border-gold-500/60 pt-6">
+            <Kicker>Nosso propósito</Kicker>
+            <p className="mt-3 font-display text-xl leading-snug text-wine-900 md:text-2xl">{proposito}</p>
           </div>
 
           <div className="mt-10">

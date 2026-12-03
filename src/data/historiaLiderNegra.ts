@@ -18,6 +18,10 @@ export const origemHistoria: string[] = [
   "Entre cerca de 100 executivos participantes, havia apenas duas mulheres negras.",
 ];
 
+/** Propósito oficial, conforme o Book da 6ª edição (2026). */
+export const proposito =
+  "Promover o empoderamento, por meio do desenvolvimento de habilidades, para ampliar a presença de líderes negras nas corporações.";
+
 /** Versão curta da origem, usada na Home. O texto completo fica em Nossa história. */
 export const origemResumo =
   "Em 2018, numa experiência executiva de inovação no Vale do Silício, Vânia Neves reparou que, entre cerca de 100 executivos participantes, havia apenas duas mulheres negras.";
@@ -117,7 +121,7 @@ export const capitulosHistoria: CapituloHistoria[] = [
 export const jornadaContinua: string[] = [
   "O LÍDERNEGRA nasceu de uma pergunta sobre quem estava presente nos espaços que constroem o futuro.",
   "Hoje, ele segue trabalhando para que cada vez mais mulheres negras estejam nesses espaços — preparadas, conectadas e conscientes de seu potencial.",
-  "Ao longo de sua história, o programa já formou quase 200 mulheres e construiu uma rede formada por mentoradas, mentoras, palestrantes, voluntários e aliados.",
+  "Ao longo de sua história, o programa já certificou 216 mulheres negras em seis edições e construiu uma rede formada por mentoradas, mentoras, palestrantes, voluntários e aliados.",
 ];
 
 export const fechamentoHistoria: string[] = [

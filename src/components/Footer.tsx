@@ -23,6 +23,7 @@ export function Footer() {
           <nav aria-label="Navegação do rodapé">
             <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-gold-400">Navegação</h2>
             <ul className="mt-3 text-sm">
+              <li><Link className="flex min-h-11 items-center hover:text-gold-400" to="/">Início</Link></li>
               <li><Link className="flex min-h-11 items-center hover:text-gold-400" to="/historia">Nossa história</Link></li>
               <li><Link className="flex min-h-11 items-center hover:text-gold-400" to="/programa">O programa</Link></li>
               <li><Link className="flex min-h-11 items-center hover:text-gold-400" to="/faq">Perguntas frequentes</Link></li>
@@ -54,6 +55,7 @@ export function Footer() {
             <ul className="mt-3 text-sm">
               <li><Link className="flex min-h-11 items-center hover:text-gold-400" to="/area-da-mentorada">Área da Mentorada</Link></li>
               <li><Link className="flex min-h-11 items-center hover:text-gold-400" to="/faq">Para organizações</Link></li>
+              <li><Link className="flex min-h-11 items-center hover:text-gold-400" to="/#apoiadores">Apoiadores</Link></li>
               <li><Link className="flex min-h-11 items-center hover:text-gold-400" to="/privacidade">Política de Privacidade</Link></li>
             </ul>
           </div>

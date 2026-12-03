@@ -5,6 +5,20 @@ export interface EtapaJornada {
   modulos: string[];
 }
 
+/** As duas frentes complementares da jornada, conforme o Book da 6ª edição (2026). */
+export const frentesJornada = [
+  {
+    titulo: "Capacitação",
+    descricao:
+      "Palestras e workshops com especialistas que ampliam o repertório e o desempenho das participantes como líderes, complementados por um curso on-line da SingularityU Brazil sobre tecnologia e inovação.",
+  },
+  {
+    titulo: "Mentoria",
+    descricao:
+      "Acompanhamento individual com executivas e conselheiras experientes, que apoiam cada participante na construção e na execução do seu plano de desenvolvimento profissional.",
+  },
+];
+
 export const jornadaLiderNegra: EtapaJornada[] = [
   {
     numero: "01",

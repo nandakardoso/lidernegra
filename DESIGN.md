@@ -5,8 +5,8 @@ colors:
   vinho-oficial: "#722a38"
   vinho-hover: "#5f2230"
   dourado-luz: "#e0bd6a"
-  dourado: "#c9a227"
-  dourado-texto: "#86650f"
+  dourado: "#ca9c57"
+  dourado-texto: "#7d5a2c"
   creme: "#fbf7f0"
   creme-suave: "#f7f1e6"
   tinta: "#211012"
@@ -14,30 +14,30 @@ colors:
   tinta-suave: "#6b4b50"
 typography:
   display:
-    fontFamily: "Playfair Display, Iowan Old Style, Georgia, serif"
+    fontFamily: "Libre Baskerville, Iowan Old Style, Georgia, serif"
     fontSize: "clamp(2.25rem, 6vw, 4.5rem)"
     fontWeight: 400
     fontStyle: italic
     lineHeight: 1.1
     letterSpacing: "-0.01em"
   headline:
-    fontFamily: "Playfair Display, Iowan Old Style, Georgia, serif"
+    fontFamily: "Libre Baskerville, Iowan Old Style, Georgia, serif"
     fontSize: "clamp(1.875rem, 4vw, 3rem)"
     fontWeight: 400
     fontStyle: italic
     lineHeight: 1.15
   title:
-    fontFamily: "Playfair Display, Iowan Old Style, Georgia, serif"
+    fontFamily: "Libre Baskerville, Iowan Old Style, Georgia, serif"
     fontSize: "1.25rem"
     fontWeight: 400
     lineHeight: 1.3
   body:
-    fontFamily: "Work Sans, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Poppins, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.65
   label:
-    fontFamily: "Work Sans, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Poppins, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 600
     letterSpacing: "0.08em"
@@ -91,8 +91,8 @@ Vinho e creme sustentam a leitura; o dourado pontua. O vinho é a cor do logo do
 
 ### Secondary
 - **Dourado luz** (#e0bd6a): kickers, numerais grandes e o botão principal sobre fundo vinho.
-- **Dourado** (#c9a227): filetes, marcadores, sublinhado dos links e anel de foco.
-- **Dourado de texto** (#86650f): o dourado usado como texto pequeno sobre creme, escurecido para atingir contraste AA.
+- **Dourado** (#ca9c57, o ocre do Book da 6ª edição): filetes, marcadores, sublinhado dos links e anel de foco.
+- **Dourado de texto** (#7d5a2c): o dourado usado como texto pequeno sobre creme, escurecido para atingir contraste AA.
 
 ### Neutral
 - **Creme** (#fbf7f0): fundo padrão das páginas.
@@ -106,8 +106,8 @@ Vinho e creme sustentam a leitura; o dourado pontua. O vinho é a cor do logo do
 
 ## Typography
 
-**Display Font:** Playfair Display, pesos 400 normal e 400 itálico (com Iowan Old Style, Georgia)
-**Body Font:** Work Sans, pesos 400, 500 e 600 (com Helvetica Neue, Arial)
+**Display Font:** Libre Baskerville, pesos 400 normal, 400 itálico e 700 (com Iowan Old Style, Georgia). É a serifa do material oficial (Book da 6ª edição e apresentações).
+**Body Font:** Poppins, pesos 400, 500 e 600 (com Helvetica Neue, Arial). É a sans do material oficial.
 
 **Character:** uma serifa editorial em itálico, com autoridade e calor, sobre uma sans humanista legível. O par lembra uma publicação, não um site corporativo.
 
@@ -125,7 +125,7 @@ Vinho e creme sustentam a leitura; o dourado pontua. O vinho é a cor do logo do
 
 Um único contêiner de seção (`max-w-6xl`, 1152px) com margem lateral de 24px no celular e 40px a partir de md: todos os títulos começam na mesma margem esquerda. Textos corridos usam colunas de leitura estreitas (`max-w-3xl`) alinhadas à esquerda desse mesmo contêiner. Respiro vertical de seção: 64px no celular e 96px no desktop (`py-16 md:py-24`); faixas de apoio usam 48px.
 
-O menu tem 3 links e um botão; a partir de 1024px aparece completo, e abaixo disso vira um menu recolhível. Blocos longos usam divulgação progressiva: a linha do tempo da história abre por clique, e a Jornada da Home aparece resumida, com os módulos na página O programa. Alvos de toque têm pelo menos 44px de altura no celular.
+O menu tem 4 âncoras e um botão; a partir de 1024px aparece completo, e abaixo disso vira um menu recolhível. Blocos longos usam divulgação progressiva: a linha do tempo da história abre por clique, e a Jornada da Home aparece resumida, com os módulos na página O programa. Alvos de toque têm pelo menos 44px de altura no celular.
 
 ## Elevation & Depth
 
@@ -148,7 +148,7 @@ Formas retas e editoriais. Fotografias com cantos quase retos (2px). O botão pr
 - **Foco:** anel dourado de 2px, com deslocamento de 3 a 4px.
 
 ### Numeração circular
-Círculo vinho de 56px com número em Playfair dourado. Serve para sequências reais, como as etapas da jornada.
+Círculo vinho de 56px com número em Libre Baskerville dourado. Serve para sequências reais, como as etapas da jornada.
 
 ### Linha do tempo expansível
 Cada ano é um botão com `aria-expanded`: mostra o ano, um número em destaque e uma frase, e abre o texto completo e o espaço da foto da turma.
@@ -156,11 +156,11 @@ Cada ano é um botão com `aria-expanded`: mostra o ano, um número em destaque 
 ### Faixa de indicadores
 Lista de definições sobre vinho, com número grande em dourado luz e rótulo curto em creme. Só recebe dados oficiais.
 
-### Carrossel de apoiadores
-Nomes ou logos em linha, sem cartões, com setas, pausa e rolagem por teclado. Não aparece enquanto a lista de apoiadores estiver vazia.
+### Patrocinadores e apoiadores
+Última seção da Home, em creme suave, logo antes do rodapé. Os logos são agrupados por categoria, sem cartões, cada grupo aberto por um filete dourado. O Patrocínio Master usa logos grandes e até 3 colunas, sempre em cores. O Apoio Institucional usa logos menores em até 5 colunas, em tons de cinza que ganham cor no hover. O hover acende um sublinhado dourado de 2px sob o logo. Fecha com um único link de texto para organizações interessadas (e-mail). Não aparece no site publicado enquanto não houver apoiadores oficiais; os exemplos de `src/data/apoiadores.ts` só existem em desenvolvimento.
 
 ### Navegação
-Cabeçalho fixo sobre creme com o logo em vinho. Cinco itens, "Área da Mentorada" como link discreto e um botão principal.
+Cabeçalho fixo sobre creme com o logo em vinho. Quatro âncoras da Home (Impacto, Como funciona, Apoiadores, Contato) e o botão "Área da Mentorada". As páginas internas ficam no rodapé.
 
 ## Do's and Don'ts
 
@@ -175,5 +175,5 @@ Cabeçalho fixo sobre creme com o logo em vinho. Cinco itens, "Área da Mentorad
 - **Don't** inventar números, depoimentos, mentoras ou apoiadores; deixar a estrutura pronta e vazia.
 - **Don't** usar sombras, cartões aninhados ou gradientes em texto.
 - **Don't** repetir o mesmo bloco de "título, parágrafo e link" em sequência; variar a escala.
-- **Don't** usar o dourado como texto pequeno sobre creme além do tom já escurecido (#86650f).
+- **Don't** usar o dourado como texto pequeno sobre creme além do tom já escurecido (#7d5a2c).
 - **Don't** repetir listas de cinco itens em colunas em seções vizinhas.

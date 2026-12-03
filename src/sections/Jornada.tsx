@@ -1,17 +1,14 @@
 import { jornadaLiderNegra } from "../data/jornada";
 import { NumberBadge } from "../components/NumberBadge";
-import { TextLink } from "../components/TextLink";
 import { Titulo } from "../components/Titulo";
 
-export function Jornada({ resumo = false }: { resumo?: boolean }) {
+export function Jornada() {
   return (
     <section id="jornada" className="scroll-mt-20 bg-cream-100 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <Titulo>A Jornada LÍDERNEGRA</Titulo>
         <p className="mt-4 max-w-2xl font-sans text-lg leading-relaxed text-ink-700">
-          {resumo
-            ? "O programa combina capacitação, mentoria com executivas experientes e o curso Fundamentos do Pensamento Exponencial, da SingularityU Brazil. Cinco etapas conduzem cada mentorada, da identidade de liderança à ação."
-            : "Cinco etapas, cada uma com seus módulos. A última reúne a mentoria e o plano de desenvolvimento individual."}
+          Cinco etapas, cada uma com seus módulos. A última reúne a mentoria e o plano de desenvolvimento individual.
         </p>
 
         <ol className="mt-14 space-y-10">
@@ -21,7 +18,7 @@ export function Jornada({ resumo = false }: { resumo?: boolean }) {
               <div>
                 <h3 className="font-display text-xl text-wine-900 md:text-2xl">{etapa.titulo}</h3>
                 <p className="mt-2 font-sans text-base text-ink-700">{etapa.objetivo}</p>
-                <ul hidden={resumo} className="mt-4 flex flex-wrap gap-2">
+                <ul className="mt-4 flex flex-wrap gap-2">
                   {etapa.modulos.map((modulo) => (
                     <li
                       key={modulo}
@@ -35,11 +32,6 @@ export function Jornada({ resumo = false }: { resumo?: boolean }) {
             </li>
           ))}
         </ol>
-        {resumo && (
-          <div className="mt-12">
-            <TextLink to="/programa#jornada">Ver os módulos de cada etapa</TextLink>
-          </div>
-        )}
       </div>
     </section>
   );
