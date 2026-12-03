@@ -1,8 +1,12 @@
-// Pré-renderização do <head>: depois do build, gera um HTML por rota com título, descrição,
-// canonical e Open Graph corretos. Robôs de busca e prévias de compartilhamento (WhatsApp,
-// LinkedIn) não executam JavaScript, então precisam disso já no HTML.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+// Pré-renderização: depois do build, gera um HTML por rota com o conteúdo da página já renderizado
+// (via dist-ssr/entry-server.js) e com título, descrição, canonical e Open Graph corretos. Robôs de
+// busca, prévias de compartilhamento (WhatsApp, LinkedIn) e ferramentas que não executam JavaScript
+// leem tudo direto do HTML; no navegador, o React hidrata esse conteúdo.
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const { render } = await import(pathToFileURL(resolve("dist-ssr/entry-server.js")).href);
 
 const dist = "dist";
 const seo = JSON.parse(readFileSync("src/data/seo.json", "utf8"));
@@ -10,8 +14,15 @@ const base = readFileSync(join(dist, "index.html"), "utf8");
 
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-function pagina({ titulo, descricao, url, indexar = true }) {
+function pagina({ rota, titulo, descricao, url, indexar = true }) {
   let h = base;
+  const raiz = '<div id="root"></div>';
+  if (!h.includes(raiz)) throw new Error("index.html sem <div id=\"root\"></div>");
+  // O React 19 põe no início do HTML as dicas de pré-carregamento (<link rel="preload">); elas vão para o <head>.
+  const corpo = render(rota);
+  const dicas = corpo.match(/^(?:<link [^>]*\/>)*/)[0];
+  h = h.replace(raiz, () => `<div id="root">${corpo.slice(dicas.length)}</div>`);
+  h = h.replace("</head>", () => `${dicas}</head>`);
   h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(titulo)}</title>`);
   const meta = (re, novo) => { h = h.replace(re, novo); };
   meta(/(<meta name="description"\s+content=")[^"]*(")/, `$1${esc(descricao)}$2`);
@@ -34,10 +45,11 @@ function gravar(arquivo, conteudo) {
 let total = 0;
 for (const [rota, meta] of Object.entries(seo.rotas)) {
   const url = seo.site + rota;
-  const html = pagina({ ...meta, url });
+  const html = pagina({ ...meta, rota, url });
   gravar(rota === "/" ? "index.html" : join(rota.slice(1), "index.html"), html);
   total++;
 }
 // Página 404 real: o servidor devolve status 404 e o app mostra "Página não encontrada".
-gravar("404.html", pagina({ ...seo.naoEncontrada, url: seo.site + "/", indexar: false }));
+gravar("404.html", pagina({ ...seo.naoEncontrada, rota: "/pagina-nao-encontrada", url: seo.site + "/", indexar: false }));
+rmSync("dist-ssr", { recursive: true, force: true });
 console.log(`gerar-paginas: ${total} rotas + 404.html`);

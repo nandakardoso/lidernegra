@@ -67,7 +67,8 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mt-12 border-t border-cream-100/15 pt-6 text-sm text-cream-100/75">
+        {/* O ano vem do HTML pré-renderizado no build; no navegador, o React atualiza sem acusar diferença. */}
+        <p suppressHydrationWarning className="mt-12 border-t border-cream-100/15 pt-6 text-sm text-cream-100/75">
           © {new Date().getFullYear()} LÍDERNEGRA. Todos os direitos reservados.
         </p>
       </div>
