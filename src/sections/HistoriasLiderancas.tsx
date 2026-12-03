@@ -2,6 +2,7 @@ import { depoimentos } from "../data/depoimentos";
 import { palavrasSextaEdicao, turmaSextaEdicao } from "../data/impacto";
 import { Kicker } from "../components/Kicker";
 import { Titulo } from "../components/Titulo";
+import { TextLink } from "../components/TextLink";
 
 /**
  * Prova social. Mostra sempre dados reais da 6ª edição e as palavras escolhidas pelas participantes;
@@ -78,6 +79,12 @@ export function HistoriasLiderancas() {
             ))}
           </ul>
         )}
+
+        <div className="mt-12">
+          <TextLink to="/voluntarias" tone="onDark">
+            Conhecer as voluntárias
+          </TextLink>
+        </div>
       </div>
     </section>
   );

@@ -29,6 +29,7 @@ export function Footer() {
               <li><Link className="flex min-h-11 items-center hover:text-gold-400" to="/">Início</Link></li>
               <li><Link className="flex min-h-11 items-center hover:text-gold-400" to="/historia">Nossa história</Link></li>
               <li><Link className="flex min-h-11 items-center hover:text-gold-400" to="/programa">O programa</Link></li>
+              <li><Link className="flex min-h-11 items-center hover:text-gold-400" to="/voluntarias">Voluntárias</Link></li>
               <li><Link className="flex min-h-11 items-center hover:text-gold-400" to="/faq">Perguntas frequentes</Link></li>
               <li><Link className="flex min-h-11 items-center hover:text-gold-400" to="/participar">Como participar</Link></li>
             </ul>

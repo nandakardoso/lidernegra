@@ -22,6 +22,10 @@
       "titulo": "Perguntas frequentes | LÍDERNEGRA",
       "descricao": "Respostas sobre o LÍDERNEGRA: quem pode participar, quem são as mentoras e como apoiar o programa."
     },
+    "/voluntarias": {
+      "titulo": "Voluntárias | LÍDERNEGRA",
+      "descricao": "Conheça quem faz o LÍDERNEGRA acontecer: integrantes da organização, mentoras e palestrantes voluntárias."
+    },
     "/area-da-mentorada": {
       "titulo": "Área da Mentorada | LÍDERNEGRA",
       "descricao": "Espaço das mentoradas do LÍDERNEGRA para materiais, aulas e conteúdos. Em breve.",

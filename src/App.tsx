@@ -8,6 +8,7 @@ import { Participar } from "./pages/Participar";
 import { FaqPage } from "./pages/FaqPage";
 import { AreaMentorada } from "./pages/AreaMentorada";
 import { Privacidade } from "./pages/Privacidade";
+import { Voluntarias } from "./pages/Voluntarias";
 import { NotFound } from "./pages/NotFound";
 import seo from "./data/seo.json";
 
@@ -58,6 +59,7 @@ function App() {
           <Route path="/participar" element={<Participar />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/area-da-mentorada" element={<AreaMentorada />} />
+          <Route path="/voluntarias" element={<Voluntarias />} />
           <Route path="/privacidade" element={<Privacidade />} />
           {/* Rotas antigas: o servidor redireciona (vercel.json); estas cobrem o ambiente de desenvolvimento. */}
           <Route path="/sobre" element={<Navigate to="/historia" replace />} />
