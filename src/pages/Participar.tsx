@@ -11,6 +11,7 @@ import {
 } from "../data/prerequisitos";
 import { Titulo } from "../components/Titulo";
 import { ItemMarcado } from "../components/ItemMarcado";
+import { useCopiaEmail } from "../components/useCopiaEmail";
 
 const canais: { canal: Canal; nome: string; detalhe?: string; acao: string; href: string; externo: boolean }[] = [
   { canal: "whatsapp", nome: "WhatsApp", acao: "Falar com a equipe", href: contato.whatsapp, externo: true },
@@ -20,6 +21,8 @@ const canais: { canal: Canal; nome: string; detalhe?: string; acao: string; href
 ];
 
 export function Participar() {
+  const { copiado, aoClicar } = useCopiaEmail();
+
   return (
     <>
       <PageHero titulo="Como participar">
@@ -69,6 +72,7 @@ export function Participar() {
               <a
                 href={c.href}
                 {...(c.externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                onClick={c.canal === "email" ? aoClicar : undefined}
                 className="group flex items-center gap-5 py-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500"
               >
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-wine-900 text-gold-400 transition-colors group-hover:bg-wine-800">
@@ -78,7 +82,7 @@ export function Participar() {
                   <span className="block font-display text-xl text-wine-900">{c.nome}</span>
                   {c.detalhe && <span className="block break-words font-sans text-base text-ink-700">{c.detalhe}</span>}
                   <span className="mt-1 block font-sans text-sm font-semibold uppercase tracking-rotulo text-wine-800 underline decoration-gold-500 decoration-2 underline-offset-8 group-hover:decoration-4">
-                    {c.acao}
+                    {c.canal === "email" && copiado ? "E-mail copiado" : c.acao}
                     {c.externo && <span className="sr-only"> (abre em nova aba)</span>}
                   </span>
                 </span>
@@ -86,6 +90,7 @@ export function Participar() {
             </li>
           ))}
         </ul>
+        <span role="status" className="sr-only">{copiado ? "Endereço de e-mail copiado." : ""}</span>
       </section>
     </>
   );

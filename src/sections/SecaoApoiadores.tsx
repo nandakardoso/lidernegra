@@ -3,6 +3,7 @@ import { contato } from "../data/contato";
 import { Kicker } from "../components/Kicker";
 import { TextLink } from "../components/TextLink";
 import { Titulo } from "../components/Titulo";
+import { useCopiaEmail } from "../components/useCopiaEmail";
 
 /** Escala de cada categoria: o Patrocínio Master tem logos maiores e menos colunas. */
 const estilosCategoria: Record<CategoriaApoio, { grade: string; caixa: string; logo: string; nome: string; beneficio: string }> = {
@@ -72,6 +73,7 @@ function ItemApoiador({ apoiador }: { apoiador: Apoiador }) {
 
 /** Patrocinadores e apoiadores, agrupados por categoria, com convite para novas organizações. */
 export function SecaoApoiadores() {
+  const { copiado, aoClicar } = useCopiaEmail();
   const grupos = categoriasApoio
     .map((categoria) => ({ categoria, itens: apoiadores.filter((a) => a.categoria === categoria) }))
     .filter((grupo) => grupo.itens.length > 0);
@@ -106,9 +108,10 @@ export function SecaoApoiadores() {
 
         <div className="mt-14 flex flex-col gap-2 border-t border-wine-900/15 pt-8 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
           <p className="font-sans text-base text-ink-700">Sua empresa quer apoiar a próxima turma?</p>
-          <TextLink href={`mailto:${contato.email}?subject=${assuntoMidiaKit}`} className="shrink-0">
-            Solicite o mídia kit
+          <TextLink href={`mailto:${contato.email}?subject=${assuntoMidiaKit}`} onClick={aoClicar} className="shrink-0">
+            {copiado ? `E-mail copiado: ${contato.email}` : "Solicite o mídia kit"}
           </TextLink>
+          <span role="status" className="sr-only">{copiado ? "Endereço de e-mail copiado." : ""}</span>
         </div>
       </div>
     </section>

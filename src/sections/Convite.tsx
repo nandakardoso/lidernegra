@@ -4,6 +4,7 @@ import { TextLink } from "../components/TextLink";
 import { Titulo } from "../components/Titulo";
 import { contato } from "../data/contato";
 import { chamadaCandidata } from "../data/inscricoes";
+import { useCopiaEmail } from "../components/useCopiaEmail";
 
 const canais: { canal: Canal; nome: string; detalhe: string; href: string; externo: boolean }[] = [
   { canal: "instagram", nome: "Instagram", detalhe: "@lidernegraoficial", href: contato.instagram, externo: true },
@@ -14,6 +15,8 @@ const canais: { canal: Canal; nome: string; detalhe: string; href: string; exter
 
 /** Chamada final da Home: ação para candidatas e canais de contato. */
 export function Convite() {
+  const { copiado, aoClicar } = useCopiaEmail();
+
   return (
     <section id="contato" aria-labelledby="titulo-contato" className="scroll-mt-24 bg-cream-100 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
@@ -33,12 +36,13 @@ export function Convite() {
               <a
                 href={c.href}
                 {...(c.externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                onClick={c.canal === "email" ? aoClicar : undefined}
                 className="group flex min-h-11 items-center gap-4 py-5"
               >
                 <IconeCanal canal={c.canal} className="h-5 w-5 shrink-0 text-wine-900" />
                 <span className="min-w-0">
                   <span className="block font-sans text-sm font-semibold text-wine-900 underline decoration-gold-500 decoration-2 underline-offset-4 group-hover:decoration-4">
-                    {c.nome}
+                    {c.canal === "email" && copiado ? "E-mail copiado" : c.nome}
                   </span>
                   <span className="block break-words font-sans text-sm text-ink-500">{c.detalhe}</span>
                 </span>
@@ -47,6 +51,7 @@ export function Convite() {
             </li>
           ))}
         </ul>
+        <span role="status" className="sr-only">{copiado ? "Endereço de e-mail copiado." : ""}</span>
       </div>
     </section>
   );

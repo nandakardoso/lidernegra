@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import logo from "../assets/logo-lidernegra.png";
 import { IconeCanal, type Canal } from "./IconeCanal";
 import { contato } from "../data/contato";
+import { useCopiaEmail } from "./useCopiaEmail";
 
 const canais: { canal: Canal; nome: string; href: string; externo: boolean }[] = [
   { canal: "instagram", nome: "Instagram", href: contato.instagram, externo: true },
@@ -11,6 +12,8 @@ const canais: { canal: Canal; nome: string; href: string; externo: boolean }[] =
 ];
 
 export function Footer() {
+  const { copiado, aoClicar } = useCopiaEmail();
+
   return (
     <footer className="bg-wine-900 text-cream-100" style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}>
       <div className="mx-auto max-w-6xl px-6 py-16 md:px-10">
@@ -40,14 +43,16 @@ export function Footer() {
                     className="flex min-h-11 items-center gap-3 hover:text-gold-400"
                     href={c.href}
                     {...(c.externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    onClick={c.canal === "email" ? aoClicar : undefined}
                   >
                     <IconeCanal canal={c.canal} className="h-5 w-5 shrink-0 text-gold-400" />
-                    {c.nome}
+                    {c.canal === "email" && copiado ? "E-mail copiado" : c.nome}
                     {c.externo && <span className="sr-only"> (abre em nova aba)</span>}
                   </a>
                 </li>
               ))}
             </ul>
+            <span role="status" className="sr-only">{copiado ? "Endereço de e-mail copiado." : ""}</span>
           </div>
 
           <div>
