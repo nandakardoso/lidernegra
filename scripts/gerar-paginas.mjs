@@ -12,6 +12,12 @@ const dist = "dist";
 const seo = JSON.parse(readFileSync("src/data/seo.json", "utf8"));
 const base = readFileSync(join(dist, "index.html"), "utf8");
 
+// Vercel Web Analytics: contagem de visitas sem cookies, só no site publicado (não em npm run dev).
+// Só coleta depois de ativado no painel do Vercel (projeto lidernegra → Analytics → Enable).
+const analytics =
+  '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>' +
+  '<script defer src="/_vercel/insights/script.js"></script>';
+
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 function pagina({ rota, titulo, descricao, url, indexar = true }) {
@@ -22,7 +28,7 @@ function pagina({ rota, titulo, descricao, url, indexar = true }) {
   const corpo = render(rota);
   const dicas = corpo.match(/^(?:<link [^>]*\/>)*/)[0];
   h = h.replace(raiz, () => `<div id="root">${corpo.slice(dicas.length)}</div>`);
-  h = h.replace("</head>", () => `${dicas}</head>`);
+  h = h.replace("</head>", () => `${dicas}${analytics}</head>`);
   h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(titulo)}</title>`);
   const meta = (re, novo) => { h = h.replace(re, novo); };
   meta(/(<meta name="description"\s+content=")[^"]*(")/, `$1${esc(descricao)}$2`);
